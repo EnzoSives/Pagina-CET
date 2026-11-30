@@ -1,5 +1,5 @@
 {
-  "kit": "0.1.55",
+  "kit": "0.1.56",
   "archivos": {
     "orqen/stages/analysis.md": "8d0a1d4449d26aaa",
     "orqen/stages/delivery.md": "dff67774a5bde3f3",
@@ -11,7 +11,7 @@
     "orqen/stages/verification.md": "fc0d8a79fbd13934",
     "orqen/plugin/.claude-plugin/plugin.json": "b65b35a8546ad1be",
     "orqen/plugin/commands/analyze.md": "05106ce716582285",
-    "orqen/plugin/commands/approve.md": "c82f40ed37657421",
+    "orqen/plugin/commands/approve.md": "623d56c176a2f27f",
     "orqen/plugin/commands/ask.md": "2dcd1be047f2cb66",
     "orqen/plugin/commands/code-review.md": "e00d1fe699480b60",
     "orqen/plugin/commands/e2e-review.md": "6252703c888e7a09",
@@ -25,7 +25,7 @@
     "orqen/plugin/commands/tutorial.md": "cccc7e2b0de5b83a",
     "orqen/plugin/skills/grilling/SKILL.md": "875acefc2dc73f03",
     "orqen/worqs/README.md": "5620f724c81bf719",
-    "AGENTS.md#orqen": "683a41bfe6558985",
+    "AGENTS.md#orqen": "6cb03a1a579b14cd",
     "orqen/plugin/commands/knowledge.md": "11a8497cddd9b5a9",
     "orqen/plugin/commands/readme.md": "7cde11257f8f5b48"
   }
