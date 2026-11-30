@@ -98,7 +98,7 @@
       <q-tab name="buscar" label="Buscar" icon="search" class="tab-item" />
     </q-tabs>
 
-    <q-tab-panels v-model="tab" animated>
+    <q-tab-panels v-model="tab" animated class="tab-panels-transparentes">
       <!-- Panel de Cuentas de Cobro -->
       <q-tab-panel name="cobro" :class="isMobile ? 'q-pa-sm' : 'q-pa-md'" class="tab-panel-animated">
         <div class="section-header">
@@ -583,6 +583,10 @@ const showCredencial = ref(false)
   background: var(--color-primary-soft);
 }
 
+.tab-panels-transparentes {
+  background: transparent;
+}
+
 .tab-panel-animated {
   margin-top: 14px;
   padding: 24px !important;
@@ -720,17 +724,17 @@ const showCredencial = ref(false)
   width: 400px;
   height: 250px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, #0f172a));
   border-radius: 16px;
   overflow: hidden;
   color: white;
-  box-shadow: 0 12px 32px rgba(25, 118, 210, 0.4);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
   transition: all 0.3s ease;
 }
 
 .contenedor-credencial:hover {
   transform: scale(1.02);
-  box-shadow: 0 16px 40px rgba(25, 118, 210, 0.5);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.5);
 }
 
 .contenedor-credencial-mobile {
@@ -739,11 +743,11 @@ const showCredencial = ref(false)
   max-width: 320px;
   height: 200px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 70%, #0f172a));
   border-radius: 16px;
   overflow: hidden;
   color: white;
-  box-shadow: 0 8px 24px rgba(25, 118, 210, 0.4);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
 }
 
 .credencial-bg {
