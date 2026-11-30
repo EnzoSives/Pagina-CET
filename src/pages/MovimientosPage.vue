@@ -75,7 +75,7 @@
 
           <!-- Tabla responsive -->
           <div class="table-container">
-            <q-table flat bordered :dense="$q.screen.lt.md" :rows="movimientosCuentaCobro" :columns="responsiveColumns"
+            <q-table flat :dense="$q.screen.lt.md" :rows="movimientosCuentaCobro" :columns="responsiveColumns"
               row-key="id" class="movements-table" :rows-per-page-options="[5, 10, 25, 50]"
               :rows-per-page="$q.screen.lt.md ? 5 : 10" rows-per-page-label="Filas por página:"
               no-data-label="No hay movimientos registrados" :grid="$q.screen.xs">
@@ -134,6 +134,13 @@
                     <span class="balance-label">Saldo: </span>
                     <span class="balance-amount">$ {{ formatNumber(props.row.saldoAFecha) }}</span>
                   </div>
+                </div>
+              </template>
+
+              <!-- Estado vacío con estilo del tema -->
+              <template v-slot:no-data>
+                <div class="movements-empty full-width text-center q-pa-lg">
+                  No hay movimientos registrados
                 </div>
               </template>
             </q-table>
@@ -466,32 +473,21 @@ const pagar = () => {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.movements-table {
-  background: white;
-}
-
 .movements-table :deep(.q-table__top) {
-  background: #f5f5f5;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.movements-table :deep(.q-table thead th) {
-  background: #f0f0f0;
-  font-weight: 600;
-  color: #424242;
-  border-bottom: 2px solid #e0e0e0;
-  font-size: 0.95rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .movements-table :deep(.q-table tbody tr) {
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.movements-table :deep(.q-table tbody tr:hover) {
-  background: #f8f9fa;
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* === TABLE CELL STYLES === */
+.movements-empty {
+  color: var(--color-text-soft);
+  font-weight: 600;
+}
+
 .date-cell {
   font-weight: 500;
 }
