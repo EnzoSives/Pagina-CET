@@ -56,6 +56,9 @@ orqen works alongside the person; it does not replace them. While someone is on 
   senior, ask for their decision and record it yourself with the orqen command (`orqen review`, `orqen approve`, …).
   `/approve` and `/reject` on the ticket are for the client and for approvers who are not in the conversation: when a gate
   waits for them, say in one line who has to act and where, and stop.
+- **Always propose the next step.** Never end a turn with only a summary: when what comes next is yours, do it; when it
+  needs the person (a decision, a gate, someone else), end the message with the options as a numbered list, one per line
+  (`1. <short option>`), the recommended one first. Orqen Studio turns those lines into buttons that answer `La opción N`.
 - **If orqen refuses to take a worq because someone has it**, tell the person exactly what it said: another person has the task (name them),
   or they are already working on it in another session (continue there). Offer `orqen release <KEY>` only when they confirm that
   session or person is no longer working on it; never release it on your own.
@@ -136,6 +139,7 @@ Propose the steps, rollback, and read-only verification. A person authorized by 
 ### Cancelling a request
 
 - When a request must be closed without delivering it (the client withdrew it, a duplicate, it no longer applies), a person runs `orqen cancel <KEY> --reason "<why>"`. It works from any state: it closes the open PR without merging it (the branch stays), comments both tickets, and moves to `CANCELLED`, which is final. If the PR was already merged, the code stays in the development branch; reverting it is a person's call. Never cancel on your own: only when the person asks for it, with their reason.
+- When a worq is CLOSED (every stage done), ask the person once whether to generate the README for the client (title, summary in the client's words, request key); **no is the default**. Record the answer with `orqen readme <KEY> decide yes|no`; on yes, run `/orqen:readme <KEY>`. Publishing it (ticket field or comment, plus the label that sets off the team's automation) is the person's confirmation: `orqen readme <KEY> publish [--label L]`, or Studio's README tab.
 - To take a worq out of sight without touching its tickets, branch or PR (stuck, duplicated, abandoned), a person runs `orqen archive <KEY> --reason "<why>"`: its folder moves to `orqen/archive/<KEY>/` with `archived.json` (who, when, why, the state it was in) and the lists stop showing it; `orqen archived` lists them and `orqen unarchive <KEY>` brings one back. Only when the person asks for it.
 
 ### Rules

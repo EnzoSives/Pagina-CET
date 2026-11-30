@@ -1,5 +1,5 @@
 {
-  "kit": "0.1.46",
+  "kit": "0.1.55",
   "archivos": {
     "orqen/stages/analysis.md": "8d0a1d4449d26aaa",
     "orqen/stages/delivery.md": "dff67774a5bde3f3",
@@ -7,7 +7,7 @@
     "orqen/stages/execution.md": "5c0efb35aea36439",
     "orqen/stages/specification.md": "b4d8dc5588834852",
     "orqen/stages/support.md": "b2baed799f44357d",
-    "orqen/stages/testing.md": "1861815adc502faa",
+    "orqen/stages/testing.md": "cb41dac79c64c907",
     "orqen/stages/verification.md": "fc0d8a79fbd13934",
     "orqen/plugin/.claude-plugin/plugin.json": "b65b35a8546ad1be",
     "orqen/plugin/commands/analyze.md": "05106ce716582285",
@@ -16,7 +16,7 @@
     "orqen/plugin/commands/code-review.md": "e00d1fe699480b60",
     "orqen/plugin/commands/e2e-review.md": "6252703c888e7a09",
     "orqen/plugin/commands/env.md": "58efbc6dd000190c",
-    "orqen/plugin/commands/implement.md": "46481f641533b433",
+    "orqen/plugin/commands/implement.md": "5377889fda4c5132",
     "orqen/plugin/commands/list.md": "fdef7b7d37139ab4",
     "orqen/plugin/commands/new_worq.md": "924d4b200d38bded",
     "orqen/plugin/commands/pr.md": "ccb77f31cd153dc2",
@@ -25,7 +25,8 @@
     "orqen/plugin/commands/tutorial.md": "cccc7e2b0de5b83a",
     "orqen/plugin/skills/grilling/SKILL.md": "875acefc2dc73f03",
     "orqen/worqs/README.md": "5620f724c81bf719",
-    "AGENTS.md#orqen": "0795df0b73236c9e",
-    "orqen/plugin/commands/knowledge.md": "11a8497cddd9b5a9"
+    "AGENTS.md#orqen": "683a41bfe6558985",
+    "orqen/plugin/commands/knowledge.md": "11a8497cddd9b5a9",
+    "orqen/plugin/commands/readme.md": "7cde11257f8f5b48"
   }
 }
