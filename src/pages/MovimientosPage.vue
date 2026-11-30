@@ -75,7 +75,7 @@
 
           <!-- Tabla responsive -->
           <div class="table-container">
-            <q-table flat bordered :dense="$q.screen.lt.md" :rows="movimientosCuentaCobro" :columns="responsiveColumns"
+            <q-table flat :dense="$q.screen.lt.md" :rows="movimientosCuentaCobro" :columns="responsiveColumns"
               row-key="id" class="movements-table" :rows-per-page-options="[5, 10, 25, 50]"
               :rows-per-page="$q.screen.lt.md ? 5 : 10" rows-per-page-label="Filas por página:"
               no-data-label="No hay movimientos registrados" :grid="$q.screen.xs">
