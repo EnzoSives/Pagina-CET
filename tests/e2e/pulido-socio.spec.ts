@@ -72,6 +72,24 @@ const abrir = async (page: Page, ruta: string, viewport: { width: number; height
   await page.goto(ruta)
 }
 
+/** Resuelve un token CSS del tema (p. ej. '--color-primary') a su color calculado en el navegador. */
+const resolverToken = (page: Page, token: string) =>
+  page.evaluate((nombre) => {
+    const el = document.createElement('div')
+    el.style.color = `var(${nombre})`
+    document.body.appendChild(el)
+    const color = getComputedStyle(el).color
+    el.remove()
+    return color
+  }, token)
+
+/** Componentes 'r, g, b' de un color 'rgb(r, g, b)' o 'rgba(r, g, b, a)'. */
+const componentesRgb = (color: string) => {
+  const m = color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/)
+  if (!m) throw new Error(`Color no resuelto a rgb: ${color}`)
+  return `${m[1]}, ${m[2]}, ${m[3]}`
+}
+
 test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
@@ -99,9 +117,11 @@ test('PS1 credencial con colores de marca y mismo tamaño', async ({ page }) => 
   expect(estilo.fondo).not.toContain('rgb(25, 118, 210)')
   expect(estilo.fondo).not.toContain('rgb(13, 71, 161)')
   expect(estilo.sombra).not.toContain('rgba(25, 118, 210')
-  // Usa el azul de marca del tema (#2563eb)
-  expect(estilo.fondo).toContain('rgb(37, 99, 235)')
-  expect(estilo.sombra).toContain('rgba(37, 99, 235')
+  // Usa el token --color-primary del tema (resuelto en el navegador, no fijado a un valor)
+  const primario = await resolverToken(page, '--color-primary')
+  const rgbPrimario = componentesRgb(primario)
+  expect(estilo.fondo).toContain(`rgb(${rgbPrimario})`)
+  expect(estilo.sombra).toContain(`rgba(${rgbPrimario}`)
   // Mismo tamaño y mismo contenido
   expect(estilo.ancho).toBe(400)
   expect(estilo.alto).toBe(250)
@@ -119,9 +139,9 @@ test('PS2 estado vacio de movimientos con estilo del tema', async ({ page }) => 
   // Sin el icono de advertencia por defecto de Quasar
   await expect(page.locator('.movements-table .q-table__bottom--nodata .q-icon')).toHaveCount(0)
 
-  // Color de texto del tema (--color-text-soft: #475569)
+  // Color de texto del tema: el token --color-text-soft resuelto en el navegador
   const color = await vacio.evaluate((el) => getComputedStyle(el).color)
-  expect(color).toBe('rgb(71, 85, 105)')
+  expect(color).toBe(await resolverToken(page, '--color-text-soft'))
 
   // Cabecera de la tabla con los tokens del tema, no con el gris fijo anterior (#f0f0f0)
   const fondoCabecera = await page
@@ -129,6 +149,18 @@ test('PS2 estado vacio de movimientos con estilo del tema', async ({ page }) => 
     .first()
     .evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(fondoCabecera).not.toBe('rgb(240, 240, 240)')
+
+  // Sin el borde por defecto de Quasar (rgba(0, 0, 0, 0.12)): la tarjeta contenedora ya aporta el borde del tema
+  const bordeTabla = await page
+    .locator('.movements-table')
+    .first()
+    .evaluate((el) => {
+      const css = getComputedStyle(el)
+      return { ancho: css.borderTopWidth, color: css.borderTopColor }
+    })
+  const colorBorde = await resolverToken(page, '--color-border')
+  expect(bordeTabla.ancho === '0px' || bordeTabla.color === colorBorde).toBe(true)
+  expect(bordeTabla.color).not.toBe('rgba(0, 0, 0, 0.12)')
 })
 
 test('PS3 mobile sin recorte blanco detras del panel de pestañas', async ({ page }) => {
