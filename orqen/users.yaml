@@ -12,4 +12,22 @@
 #         jira: 712020:3e59eb26-9d1e-471f-a512-ff9a9d9ec70b
 #         github: anaperez
 #       roles: [support, analyst]
-users: []
+users:
+  - name: Enzo Sives
+    description: Dueño del proyecto
+    accounts:
+      jira: 712020:3e59eb26-9d1e-471f-a512-ff9a9d9ec70b
+      github: EnzoSivesTelpin
+    roles: [support, analyst, developer, qa, senior, admin]
+  - name: Ana Pérez
+    description: Desarrolladora de prueba (SIS-6137)
+    roles: [developer]
+  - name: Bruno Díaz
+    description: Desarrollo y QA de prueba (SIS-6137)
+    roles: [developer, qa]
+  - name: Carla Ruiz
+    description: Analista de prueba (SIS-6137)
+    roles: [support, analyst]
+  - name: Diego Gómez
+    description: Senior de prueba (SIS-6137)
+    roles: [senior]
