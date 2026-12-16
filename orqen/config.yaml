@@ -23,8 +23,8 @@ openspec:
 connectors:
   requests:
     type: jira
-    project: REQ
     filter: project = REQ AND statusCategory != Done
+    project: REQ
   issues:
     type: jira
     project: SIS

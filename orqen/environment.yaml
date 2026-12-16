@@ -3,6 +3,8 @@
 dev:
   start: /scripts/start-dev.sh
   stop: /scripts/stop-dev.sh
+  port: 9000
+  url: http://localhost:${port}
 e2e:
   start: /scripts/start-e2e.sh
   stop: /scripts/stop-e2e.sh
@@ -35,11 +37,11 @@ stack:
     - No hay CI visible en la evidencia, por lo que ci queda vacío.
   tools: {}
   ci: []
-variables: {}
+variables: { E2E_BASE_URL: "http://localhost:${port.dev}" }
 prepare:
   - npm ci
 migrate: []
 seed: []
 tests:
-  build: npm run build
   e2e: npx playwright test
+  build: npm run build

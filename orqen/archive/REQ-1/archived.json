@@ -1,0 +1,11 @@
+{
+  "key": "REQ-1",
+  "title": "Cambiar imagen de la pagina principal",
+  "state": "CANCELLED",
+  "branch": "orqen/req-1",
+  "discarded": true,
+  "reason": "fue cancelado",
+  "by": "Enzo Sives",
+  "at": "2026-12-13T16:58:04.558Z",
+  "dir": "orqen/archive/REQ-1"
+}
