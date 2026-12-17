@@ -1,7 +1,9 @@
 #!/bin/sh
-# Starts the dev environment.
-# orqen runs this script from the root of the repository (`orqen env up`, and by itself in the development and testing stages).
-# Write here what the project needs: database, backend, frontend...
-# orqen passes the variables of environment.yaml, PORT and ORQEN_PORT_DEV (declare `port`, `url` or `ready_when` under dev so orqen knows when it is up).
-# If the script starts things in the background and finishes, orqen takes the environment as started. A non-zero exit code means it failed.
-echo "orqen: write how to start the dev environment in this script" >&2
+# Starts the dev environment: the Quasar dev server of pagina-cet on the port orqen assigns to this worktree.
+# orqen passes PORT / ORQEN_PORT_DEV (9000 when free, otherwise the next free one) and waits for dev.url to answer.
+set -e
+PORT="${ORQEN_PORT_DEV:-${PORT:-9000}}"
+mkdir -p orqen/state/logs
+nohup npx quasar dev --port "$PORT" > orqen/state/logs/quasar-dev.log 2>&1 &
+echo "$!" > orqen/state/dev.pid
+echo "orqen: quasar dev starting on port $PORT"
