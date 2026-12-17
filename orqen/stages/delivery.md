@@ -1,6 +1,6 @@
 ## Delivery (`DELIVERY`)
 
-> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
+> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in orqen/AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
 
 For the lightweight and full lanes, orqen has archived the change and merged its deltas into `openspec/specs/`. The context identifies the archived change in `openspec.dir`. For the direct lane, refer to `orqen/worqs/<KEY>/` and `previous_stages.ANALYSIS`.
 

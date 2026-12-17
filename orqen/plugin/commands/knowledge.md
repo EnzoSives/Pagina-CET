@@ -1,10 +1,10 @@
 ---
-description: Generate this repository's knowledge base once (orqen/knowledge), bring it up to date with sources changed outside the worqs, or fix a disputed entry
+description: Generate this repository's knowledge vault once (conocimiento/), bring it up to date with sources changed outside the worqs, or fix a disputed entry
 argument-hint: "[init | sync | <entry id to review>]"
 allowed-tools: Bash(orqen:*), Bash(git log:*), Bash(git diff:*), Bash(git ls-files:*), Read, Grep, Glob, Write, Edit, AskUserQuestion
 ---
 
-Work on `orqen/knowledge/`, the knowledge base every agent reads on every stage. Work from the repository root. `$ARGUMENTS`: `init` (default), `sync`, or the id of an entry to review.
+Work on `conocimiento/`, the knowledge vault (Obsidian, organised with PARA) every agent reads on every stage. Entries go in `conocimiento/02-areas/`. Work from the repository root. `$ARGUMENTS`: `init` (default), `sync`, or the id of an entry to review.
 
 ## Rules
 
@@ -21,4 +21,4 @@ Work on `orqen/knowledge/`, the knowledge base every agent reads on every stage.
 3. **An entry id:** read the entry and its sources, compare with the code and the specs, and fix it (`sources`, `verified: <today>`), or deprecate it. If it is a guardrail, propose the change and wait for the person's OK. Then `orqen knowledge resolve <id>` (or `--deprecate`).
 4. `orqen knowledge check` until there are no errors.
 5. init / sync: `orqen knowledge init --finish` (or `sync --finish`).
-6. Report: files written, entries by area, what you could not confirm, and remind the person to commit `orqen/knowledge/`.
+6. Report: files written, entries by area, what you could not confirm, and remind the person to commit `conocimiento/`.
