@@ -9,5 +9,28 @@
   },
   "enabledPlugins": {
     "orqen@orqen": true
+  },
+  "permissions": {
+    "allow": [
+      "Skill(orqen:accept)",
+      "Skill(orqen:analyze)",
+      "Skill(orqen:approve)",
+      "Skill(orqen:ask)",
+      "Skill(orqen:code-review)",
+      "Skill(orqen:e2e-review)",
+      "Skill(orqen:env)",
+      "Skill(orqen:grilling)",
+      "Skill(orqen:implement)",
+      "Skill(orqen:knowledge)",
+      "Skill(orqen:list)",
+      "Skill(orqen:new_worq)",
+      "Skill(orqen:pr)",
+      "Skill(orqen:readme)",
+      "Skill(orqen:review)",
+      "Skill(orqen:support)",
+      "Skill(orqen:test)",
+      "Skill(orqen:tutorial)",
+      "Bash(orqen:*)"
+    ]
   }
 }

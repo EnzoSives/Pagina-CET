@@ -1,6 +1,6 @@
 ## Operational preparation (`EXECUTION`)
 
-> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
+> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in orqen/AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
 
 This request can be resolved through SQL, data cleanup, a restart, or a configuration change. Prepare the proposal for a person to authorize and apply. Do not modify data or services.
 

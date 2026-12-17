@@ -1,6 +1,6 @@
 ## Support (`SUPPORT`)
 
-> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
+> If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in orqen/AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
 
 A person from support leads this stage (first line). The goal is to answer the customer when no analysis or development is needed, and otherwise to hand the analyst a request that is already understood. Never promise dates, scope, or changes: that is the analyst's job.
 
