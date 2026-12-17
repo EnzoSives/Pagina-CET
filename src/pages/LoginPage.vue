@@ -1,33 +1,34 @@
 <template>
-  <q-page class="flex flex-center">
-    <q-card class="q-pa-md" style="width: 400px;">
-      <q-card-section>
-        <div class="text-h6">Iniciar Sesión</div>
+  <q-page class="flex flex-center login-page">
+    <q-card class="login-card q-pa-md">
+      <q-card-section class="q-pb-none">
+        <div class="text-h5 text-weight-bold login-title">Iniciar Sesión</div>
       </q-card-section>
 
       <q-card-section>
-        <q-form @submit.prevent="login" ref="formRef">
+        <q-form @submit.prevent="login" ref="formRef" class="login-form">
           <q-input v-model="email" label="Correo Electrónico" type="email" outlined lazy-rules :rules="emailRules"
-            :disable="loading" autocomplete="email" />
+            :disable="loading" autocomplete="email" class="login-field" />
 
           <q-input v-model="password" label="Contraseña" :type="showPassword ? 'text' : 'password'" outlined
-            class="q-mt-md" lazy-rules :rules="passwordRules" :disable="loading" autocomplete="current-password">
+            class="login-field q-mt-md" lazy-rules :rules="passwordRules" :disable="loading"
+            autocomplete="current-password">
             <template v-slot:append>
               <q-icon :name="showPassword ? 'visibility_off' : 'visibility'" class="cursor-pointer"
                 @click="showPassword = !showPassword" />
             </template>
           </q-input>
 
-          <q-btn label="Ingresar" type="submit" color="primary" class="q-mt-md full-width" :loading="loading"
-            :disable="!isFormValid" />
+          <q-btn label="Ingresar" type="submit" color="primary" unelevated size="lg" no-caps
+            class="q-mt-lg full-width login-submit" :loading="loading" :disable="!isFormValid" />
 
-          <q-btn flat label="¿Olvidaste tu contraseña?" color="primary" class="q-mt-sm full-width"
+          <q-btn flat label="¿Olvidaste tu contraseña?" color="primary" no-caps class="q-mt-sm full-width"
             @click="$router.push('/reset-password')" :disable="loading" />
         </q-form>
       </q-card-section>
 
       <!-- Mostrar errores con notificación más elegante -->
-      <q-banner v-if="errorMessage" class="bg-negative text-white q-ma-md" rounded>
+      <q-banner v-if="errorMessage" class="bg-negative text-white q-ma-md login-error" rounded>
         <div class="flex items-center">
           <q-icon name="error" class="q-mr-sm" />
           {{ errorMessage }}
@@ -148,13 +149,62 @@ const mapAuthError = (errorCode: string): string => {
 </script>
 
 <style scoped>
-.q-card {
-  max-width: 400px;
-  width: 100%;
+.login-page {
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #EFF6FF 0%, #F8FAFC 60%);
+}
+
+.login-card {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  border: 1px solid #E2E8F0;
+}
+
+.login-title {
+  color: #1E293B;
+  letter-spacing: -0.01em;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-field :deep(.q-field__control) {
+  border-radius: 10px;
+}
+
+.login-field :deep(.q-field--focused .q-field__control) {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.login-submit {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.login-error {
+  border-radius: 10px;
+}
+
+@media (max-width: 599px) {
+  .login-page {
+    padding: 16px 12px;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+  }
 }
 
 /* Transiciones suaves para el banner de error */
-.q-banner {
+.login-error {
   animation: slideIn 0.3s ease-out;
 }
 
