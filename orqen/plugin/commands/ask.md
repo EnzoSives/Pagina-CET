@@ -4,7 +4,7 @@ argument-hint: <KEY> <question>
 allowed-tools: Bash(orqen:*), AskUserQuestion
 ---
 
-Use the request or linked issue key and the question in `$ARGUMENTS`. If either is missing, ask the person for it. Preserve their wording. If you draft or revise the question, show the exact text and get their approval before posting.
+Use the worq ID or a linked ticket reference and the question in `$ARGUMENTS`. If either is missing, ask the person for it. Preserve their wording. If you draft or revise the question, show the exact text and get their approval before posting.
 
 Run `orqen ask <KEY> "<question>"` from the repository root. Pass the question as a single, safely quoted literal argument. Report which request received it. The requester replies with an ordinary comment on that ticket. Run `orqen conversation <KEY>` to read replies and refresh the worq's conversation.json.
 

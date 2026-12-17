@@ -15,25 +15,25 @@ Write the note the client receives with the new version: what changed, in the cl
 
 ## Steps
 
-1. Read the worq: `orqen readme <KEY> --json` (current text, the request key, state), `orqen worq <KEY> --json`, `orqen comments <KEY>`, its analysis and spec (`orqen/worqs/<KEY>/`, `orqen spec <KEY> --json`) and, if there is one, the PR (`gh pr view <url>`).
+1. Read the worq: `orqen readme <KEY> --json` (current text, the request key, state), `orqen worq <KEY> --json`, `orqen comments <KEY>`, its analysis and spec (use the folder shown by `orqen worq <KEY>` and `orqen spec <KEY> --json`) and, if there is one, the PR (`gh pr view <url>`).
 2. Write it with exactly this format (three paragraphs, nothing else):
 
    ```
-   Título: <Cliente o sistema> - <qué cambió, en pocas palabras>
+   Título: <Empresa> - <qué cambió, en pocas palabras>
 
    Resumen: <a partir de esta versión …: qué hace ahora el sistema y, si aplica, qué se hacía antes a mano o qué problema deja de pasar. Dos a cuatro oraciones, en lenguaje del cliente.>
 
-   <KEY del pedido>.
+   Referencia: <KEY del pedido>.
    ```
 
-   The last line is the key of the **client's request** the work is linked to (`request` in `orqen readme <KEY> --json`; for an issue, the request it belongs to), followed by a period. Example:
+   `<Empresa> - ` goes only when the change is for a company (the client of the request); otherwise the title alone. The last line is `Referencia:` and the key of the **client's request** the work is linked to (`request` in `orqen readme <KEY> --json`; for an issue, the request it belongs to), followed by a period. Example:
 
    ```
    Título: Telpin y Tortuguitas - Desasignación de dispositivos al dar de baja un servicio en plataforma Minerva10
 
    Resumen: a partir de esta versión, antes de realizar la baja de un servicio en la plataforma Minerva10, el JSAT realiza la desvinculación automática de cada dispositivo de ese servicio. Esto antes debían hacerlo manualmente los responsables de la plataforma.
 
-   REC-3558.
+   Referencia: REC-3558.
    ```
 
 3. If `$ARGUMENTS` asks for changes, start from the current text and change only that.
