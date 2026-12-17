@@ -12,6 +12,7 @@ workflow:
   code_review:
     gate: github
   devel_branch: dev
+  hotfix_branch: main
 agent:
   command: claude -p --permission-mode acceptEdits
 openspec:
