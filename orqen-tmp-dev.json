@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "changes_summary": "Se centró el contenido de la portada de la página de inicio: la sección hero usa justify-content y text-align centrados; .hero-content se centra con margen automático y ancho completo; la etiqueta de la colonia y los botones se centran con flex; el subtítulo se centra con margen automático. El degradado de .hero-overlay pasó de lineal (oscuro a la izquierda) a radial simétrico para que el texto se lea sobre la imagen. En móvil los botones siguen en columna a todo el ancho. El build (npm run build) compila sin errores.",
+  "modified_files": ["src/pages/IndexPage.vue"],
+  "added_tests": [],
+  "qa": {
+    "setup": [
+      "Levantar la app con npm run dev (puerto 9000) y abrir la página de inicio.",
+      "Probar en escritorio y en una ventana de 600px de ancho o menos (o en un móvil)."
+    ],
+    "manual_checks": [
+      {
+        "scenario": "Portada centrada en escritorio",
+        "steps": ["Abrir la página de inicio en una pantalla de escritorio."],
+        "expected": "La etiqueta de la colonia, el título PINAMAR-CET, el subtítulo y los cuatro botones aparecen centrados horizontalmente sobre la imagen."
+      },
+      {
+        "scenario": "Portada centrada en móvil",
+        "steps": ["Abrir la página de inicio con un ancho de 600px o menos."],
+        "expected": "El contenido sigue centrado y los botones están en columna a todo el ancho."
+      },
+      {
+        "scenario": "Legibilidad del texto",
+        "steps": ["Mirar la portada en escritorio y en móvil."],
+        "expected": "El texto se lee bien sobre la imagen y el oscurecimiento es parejo a ambos lados."
+      },
+      {
+        "scenario": "Acciones sin cambios",
+        "steps": ["Hacer clic en la etiqueta de la colonia y en Iniciar sesión, Ser socio, Beneficios y Calendarios."],
+        "expected": "Cada uno navega o abre el mismo destino que antes del cambio."
+      }
+    ]
+  }
+}
