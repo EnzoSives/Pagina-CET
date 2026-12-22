@@ -120,66 +120,112 @@
       <router-view />
     </q-page-container>
 
-    <q-card id="footer" class="q-pa-md text-white bg-dark">
-      <q-card-section>
-        <div class="row q-col-gutter-md">
-          <div class="col-12 col-md-6 q-mb-md">
-            <div class="text-h6 q-mb-sm">CET - Club Empleados Telpin</div>
-            <div class="text-subtitle2 q-mb-md">© {{ anioActual }} Todos los derechos reservados.</div>
+    <footer id="footer" class="app-footer">
+      <div class="app-footer__inner">
+        <div class="app-footer__grid">
+          <section class="app-footer__block app-footer__block--brand" aria-labelledby="app-footer-brand">
+            <img :src="logoCET" class="app-footer__logo" alt="" />
+            <h2 id="app-footer-brand" class="app-footer__brand-name">CET - Club Empleados Telpin</h2>
+          </section>
 
-            <div class="text-h6 q-mb-sm">
-              <q-icon name="phone_in_talk" class="q-mr-sm" />
-              Contáctanos
-            </div>
-            <div class="row q-gutter-sm q-mt-sm justify-start">
-              <q-btn round flat @click="goToExternal('https://www.facebook.com/cetpinamar/')" aria-label="Facebook">
-                <q-avatar size="42px">
-                  <img src="~/assets/facebook.png" alt="Facebook" />
-                </q-avatar>
+          <nav class="app-footer__block app-footer__block--nav" aria-labelledby="app-footer-nav">
+            <h2 id="app-footer-nav" class="app-footer__heading">Navegación</h2>
+            <ul class="app-footer__list">
+              <li v-for="item in footerNavItems" :key="item.label">
+                <a class="app-footer__link" :href="navHref(item)" v-bind="navTarget(item)"
+                  @click.prevent="handleNavClick(item)">
+                  {{ item.label }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <section class="app-footer__block app-footer__block--sports" aria-labelledby="app-footer-sports">
+            <h2 id="app-footer-sports" class="app-footer__heading">{{ deportesLabel }}</h2>
+            <ul class="app-footer__list">
+              <li v-for="deporte in deportes" :key="deporte">
+                <a class="app-footer__link" :href="deporteHref(deporte)" @click.prevent="goToDeportes(deporte)">
+                  {{ deporte }}
+                </a>
+              </li>
+              <li>
+                <a class="app-footer__link" :href="router.resolve('/colonia').href" @click.prevent="goTo('/colonia')">
+                  {{ coloniaLabel }}
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="app-footer__block app-footer__block--contact" aria-labelledby="app-footer-contact">
+            <h2 id="app-footer-contact" class="app-footer__heading">Contacto</h2>
+            <ul class="app-footer__list">
+              <li>
+                <a class="app-footer__link app-footer__contact-line" :href="contactoMailto">
+                  <q-icon name="mail_outline" size="18px" />
+                  <span>{{ contactoEmail }}</span>
+                </a>
+              </li>
+              <li>
+                <a class="app-footer__link app-footer__contact-line" :href="contactoWhatsApp" target="_blank"
+                  rel="noopener noreferrer">
+                  <q-icon name="phone_in_talk" size="18px" />
+                  <span>{{ contactoTelefono }}</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="app-footer__social">
+              <q-btn round flat class="app-footer__social-btn" @click="goToExternal(contactoFacebook)"
+                aria-label="Facebook">
+                <img src="~/assets/facebook.png" alt="" />
                 <q-tooltip> Ir a Facebook </q-tooltip>
               </q-btn>
 
-              <q-btn round flat @click="goToExternal('https://www.instagram.com/cetpinamar/#')" aria-label="Instagram">
-                <q-avatar size="42px">
-                  <img src="~/assets/instagram.png" alt="Instagram" />
-                </q-avatar>
+              <q-btn round flat class="app-footer__social-btn" @click="goToExternal(contactoInstagram)"
+                aria-label="Instagram">
+                <img src="~/assets/instagram.png" alt="" />
                 <q-tooltip> Ir a Instagram </q-tooltip>
               </q-btn>
 
-              <q-btn round flat
-                @click="goToExternal('https://api.whatsapp.com/send/?phone=542254625253&text=Hola+CET%21&type=phone_number&app_absent=0')"
+              <q-btn round flat class="app-footer__social-btn" @click="goToExternal(contactoWhatsApp)"
                 aria-label="WhatsApp">
-                <q-avatar size="42px">
-                  <img src="~/assets/wpp.png" alt="WhatsApp" />
-                </q-avatar>
+                <img src="~/assets/wpp.png" alt="" />
                 <q-tooltip> Ir a WhatsApp </q-tooltip>
               </q-btn>
 
-              <q-btn round flat @click="goToExternal('mailto:info@cetpinamar.com.ar')" aria-label="Enviar Mail">
-                <q-avatar size="42px">
-                  <img src="~/assets/email.png" alt="Mail" />
-                </q-avatar>
+              <q-btn round flat class="app-footer__social-btn" @click="goToExternal(contactoMailto)"
+                aria-label="Enviar Mail">
+                <img src="~/assets/email.png" alt="" />
                 <q-tooltip> Enviar Mail </q-tooltip>
               </q-btn>
 
-              <q-btn round flat @click="abrirChat" aria-label="Abrir chat de ayuda">
-                <q-avatar size="42px" font-size="24px" color="primary" text-color="white" icon="chat" />
+              <q-btn round flat class="app-footer__social-btn app-footer__social-btn--chat" @click="abrirChat"
+                aria-label="Abrir chat de ayuda">
+                <q-icon name="chat" size="22px" />
                 <q-tooltip> Chateá con nosotros </q-tooltip>
               </q-btn>
             </div>
-          </div>
+          </section>
 
-          <div class="col-12 col-md-6">
-            <q-btn label="Cómo llegar" color="primary" icon="directions" flat @click="goToGoogleMaps" class="q-mb-md">
-              <q-tooltip> Ir a ruta </q-tooltip>
-            </q-btn>
-            <div class="footer-map-container">
+          <section class="app-footer__block app-footer__block--location" aria-labelledby="app-footer-location">
+            <div class="app-footer__location-head">
+              <h2 id="app-footer-location" class="app-footer__heading">Ubicación</h2>
+              <button type="button" class="app-footer__directions" @click="goToGoogleMaps">
+                <q-icon name="directions" size="18px" />
+                Cómo llegar
+              </button>
+            </div>
+            <div class="app-footer__map">
               <div id="map"></div>
             </div>
-          </div>
+          </section>
         </div>
-      </q-card-section>
-    </q-card>
+      </div>
+
+      <div class="app-footer__bottom">
+        <p class="app-footer__copyright">© {{ anioActual }} CET - Club Empleados Telpin. Todos los derechos reservados.</p>
+      </div>
+    </footer>
   </q-layout>
 </template>
 
@@ -253,6 +299,20 @@ const navItems: NavItem[] = [
 
 const isActive = (item: NavItem) => !!item.path && route.path === item.path;
 
+// Footer: navegación y deportes derivados de las mismas fuentes que el encabezado.
+// La entrada desplegable no tiene destino propio; sus deportes van en su propio bloque.
+const footerNavItems = computed(() => navItems.filter((item) => !item.dropdown));
+const deportesLabel = navItems.find((item) => item.dropdown)?.label ?? 'Deportes y Actividades';
+
+// Destinos de contacto: compartidos entre los accesos por icono y el texto seleccionable.
+const contactoEmail = 'info@cetpinamar.com.ar';
+const contactoMailto = `mailto:${contactoEmail}`;
+const contactoTelefono = '+54 2254 62-5253';
+const contactoWhatsApp =
+  'https://api.whatsapp.com/send/?phone=542254625253&text=Hola+CET%21&type=phone_number&app_absent=0';
+const contactoFacebook = 'https://www.facebook.com/cetpinamar/';
+const contactoInstagram = 'https://www.instagram.com/cetpinamar/#';
+
 const avatarError = ref(false);
 
 const getInitials = (nombre = '', apellido = '') =>
@@ -312,6 +372,15 @@ const handleNavClick = (item: NavItem) => {
     goTo(item.path);
   }
 };
+
+const navHref = (item: NavItem): string =>
+  item.external ?? router.resolve(item.path ?? '/').href;
+
+const navTarget = (item: NavItem) =>
+  item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+
+const deporteHref = (deporte: string) =>
+  router.resolve({ name: 'DeportePage', params: { deporte } }).href;
 
 const goToDeportes = (deporte: string) => {
   deporteSeleccionado.value = deporte;
@@ -647,18 +716,238 @@ onMounted(() => {
   }
 }
 
-.footer-map-container {
-  margin-top: 10px;
-  border-radius: 5px;
-  overflow: hidden;
+/* Footer: fondo slate profundo del sistema (mismo valor que --color-text),
+   por eso los textos del footer definen sus propios colores claros. */
+.app-footer {
+  --footer-bg: #0f172a;
+  --footer-text: #ffffff;
+  --footer-text-soft: rgba(255, 255, 255, 0.7);
+  --footer-divider: rgba(255, 255, 255, 0.1);
+  --footer-surface: rgba(255, 255, 255, 0.06);
+
   width: 100%;
-  height: 200px;
-  border: 1px solid #fff;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.app-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+}
+
+.app-footer__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1fr 1.2fr 1.6fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.app-footer__block {
+  min-width: 0;
+}
+
+.app-footer__logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 14px;
+}
+
+.app-footer__brand-name {
+  margin: 0;
+  color: var(--footer-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.app-footer__heading {
+  margin: 0 0 16px;
+  color: var(--footer-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-footer__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  color: var(--footer-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.app-footer__link:hover {
+  color: var(--color-accent);
+}
+
+.app-footer__contact-line span {
+  user-select: text;
+}
+
+.app-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.app-footer__social-btn {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: var(--footer-surface);
+  color: var(--footer-text);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.app-footer__social-btn:hover {
+  background: rgba(249, 115, 22, 0.18);
+  transform: translateY(-2px);
+}
+
+.app-footer__social-btn img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.app-footer__social-btn--chat {
+  background: var(--color-primary);
+}
+
+.app-footer__social-btn--chat:hover {
+  background: var(--color-accent);
+}
+
+.app-footer__location-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app-footer__location-head .app-footer__heading {
+  margin: 0;
+}
+
+.app-footer__directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--footer-divider);
+  border-radius: var(--radius-sm);
+  background: var(--footer-surface);
+  color: var(--footer-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.app-footer__directions:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.app-footer__map {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--footer-surface);
 }
 
 #map {
   width: 100%;
   height: 100%;
+}
+
+.app-footer__bottom {
+  border-top: 1px solid var(--footer-divider);
+}
+
+.app-footer__copyright {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  color: var(--footer-text-soft);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.app-footer__link:focus-visible,
+.app-footer__directions:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* q-btn lleva `no-outline` (outline: 0 !important): el foco se marca con un anillo. */
+.app-footer__social-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--footer-bg), 0 0 0 4px var(--color-accent);
+}
+
+@media (max-width: 980px) {
+  .app-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-footer__block--location {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-footer__inner {
+    padding: 40px 20px 32px;
+  }
+
+  .app-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .app-footer__copyright {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 460px) {
+  .app-footer__inner {
+    padding: 32px 16px 28px;
+  }
+
+  .app-footer__map {
+    height: 200px;
+  }
+
+  .app-footer__copyright {
+    padding: 16px;
+  }
 }
 
 .selected-deporte {

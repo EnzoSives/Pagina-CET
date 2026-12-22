@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// orqen passes E2E_BASE_URL (orqen/environment.yaml) pointing at the dev server it started on this
+// worktree's own port; without it, Playwright starts (or reuses) `npm run dev` on 9000 as before.
+const baseURL = process.env.E2E_BASE_URL || 'http://localhost:9000'
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: false,
@@ -7,7 +11,7 @@ export default defineConfig({
   timeout: 60_000,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:9000',
+    baseURL,
     trace: 'retain-on-failure',
   },
   projects: [
@@ -16,10 +20,14 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    command: 'npm run dev',
-    port: 9000,
-    reuseExistingServer: true,
-    timeout: 180_000,
-  },
+  ...(process.env.E2E_BASE_URL
+    ? {}
+    : {
+        webServer: {
+          command: 'npm run dev',
+          port: 9000,
+          reuseExistingServer: true,
+          timeout: 180_000,
+        },
+      }),
 })
