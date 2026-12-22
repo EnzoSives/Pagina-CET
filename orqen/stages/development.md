@@ -2,7 +2,7 @@
 
 > If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in orqen/AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
 
-The analysis is approved. The context includes the branch (`branch`), lane (`lane`), linked issue (`issue`), and tasks (`tasks`).
+Use the plan approved in Analysis without asking twice. If `previous_stages.ANALYSIS.plan_approved` is missing or the plan changes, get explicit approval before coding. The context includes the branch (`branch`), lane (`lane`), linked issue (`issue`), and tasks (`tasks`).
 
 1. Read `previous_stages.ANALYSIS` and consult the worq's folder (`orqen/worqs/<worq>/`, in the context) for details.
 2. For `light` or `full`, follow OpenSpec's apply workflow using `openspec-apply-change`, `/opsx:apply`, or `openspec instructions apply --change <change> --json`. Read the proposal, design, specs, and tasks, and check off each completed task in `tasks.md`. `orqen complete` rejects incomplete tasks.

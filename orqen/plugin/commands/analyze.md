@@ -23,13 +23,17 @@ Analyze the customer request in `$ARGUMENTS` with the analyst who invoked this c
    ```
    If this fails, explain the reason to the analyst and stop.
 3. Read the request, comments (`orqen comments <KEY>`: the images the client attached come as local files; open them), repository specs, code, and relevant history. Load `orqen:grilling` and interview the analyst about decisions that remain open.
-4. Once the analyst approves the analysis, propose `operational`, `direct`, `light`, or `full` using the criteria in the stage guide. Ask the analyst to confirm.
-5. For `light` or `full`, run `orqen lane <KEY> <lane> --agent analyst` and write the spec with the analyst. The other lanes skip the spec.
-6. Write the JSON output and submit it:
+4. Once the analyst approves the analysis, propose `operational`, `direct`, `hotfix`, `light`, or `full` using the criteria in the stage guide, and ask the analyst to confirm. **The lane comes first**: it decides whether there are branches at all (`operational` changes no files: no branch, no PR).
+5. Only after the analyst confirmed a development lane (`direct`, `light`, `full`) and only with `work_type.ask: true`, ask about urgency: follow `work_type.how` in plain words, without asking about branches. Never ask it for `operational` (no branch, no PR) or for `hotfix` (it already is one). How to ask:
+   - **Inside the orqen desktop app:** end your message with one line `[work-type: dev | <why, in one sentence for the person>]` or `[work-type: hotfix | <why>]` with your recommendation, and no numbered options. The app shows the person both choices with yours marked as recommended, records their answer itself and tells you what they chose. Do not run `orqen hotfix` or `orqen base` for it; wait for the answer.
+   - **Elsewhere:** ask with `AskUserQuestion` (Desarrollo / Hotfix, your recommendation first) and record the answer with `orqen hotfix <KEY> --asked` (hotfix) or `orqen hotfix <KEY> --off --asked` (development).
+6. For `light` or `full`, run `orqen lane <KEY> <lane> --agent analyst` and write the spec with the analyst. The other lanes (`operational`, `direct`, `hotfix`) skip the spec. `hotfix` is for emergencies: its branch starts from the project's hotfix branch and its PR goes there.
+7. For development, **stay in ANALYSIS**. Present the implementation plan (files, order, tests and assumptions) from the direct/hotfix plan or the OpenSpec tasks. Ask for approval or changes and end the turn. If the person requests changes, revise the plan and ask again. Do not write implementation code or run `orqen complete` while waiting. Only explicit approval of the current plan allows `plan_approved: true`. Choosing a lane or approving the scope does not count.
+8. Write the JSON output and submit it:
    ```sh
    orqen complete <KEY> <output.json> --agent analyst
    ```
-   Correct validation errors and retry until the command reports success.
-7. Report the lane, the linked issue key (if any), record folder shown by `orqen worq <KEY>`, and next stage. Stop after completing analysis.
+   Correct validation errors. If approval is missing, ask and wait before retrying.
+9. Report the lane, the linked issue key (if any), record folder shown by `orqen worq <KEY>`, and next stage. Stop after completing analysis.
 
 If you cannot proceed, run `orqen block <KEY> "<specific reason>"`.
