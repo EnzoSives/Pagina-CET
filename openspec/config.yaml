@@ -23,6 +23,7 @@ operations:
       - Write a test per Scenario and name it so the coverage is easy to identify.
       - Check off each completed task in tasks.md. orqen handles commits.
       - Run tests with orqen env test. Start required services with orqen env up.
+      - Run the tests with the project's own commands (README, package scripts, CI).
   archive:
     guidance:
       - orqen archives changes during DELIVERY.

@@ -28,7 +28,8 @@ Show the person the brief and get their explicit OK, because the issue is create
 
 - new issue: `orqen new_worq "<title>" <brief.json>`
 - existing issue: `orqen new_worq --issue <KEY> <brief.json>` (the title is the issue's; pass `"<title>"` before the file to use another)
+- work on a **client's request that already exists** (a request key, e.g. `REC-3788`, not an issue): `orqen new_worq --request <KEY> <brief.json>`. The worq is that request's own (its README and delivery go to that client) and it starts in ANALYSIS: only `title` and `description` of the brief count, and the next step is `/orqen:analyze <KEY>`, not implement. Ask the person whether the work belongs to an existing request when it is not clear; never pass a request key to `--issue`.
 
 The brief is `{ "description": "...", "acceptance_criteria": ["..."], "plan": ["... (2h)"], "estimated_hours": 4 }`. orqen validates it and starts the worq with the issue's key (`<KEY>`), in DEVELOPMENT, direct lane. If it reports the brief is invalid, nothing was created: fix what it names and run it again. If it says the issue was created but the worq could not start, fix that and run the `--issue` command it prints, so no second issue is created.
 
-Then continue with `/orqen:implement <KEY>`. The rest of the flow is the usual one (testing, `/orqen:pr`, senior `/orqen:approve`) without QA. There is no delivery or client acceptance: when a person merges the PR by hand, orqen detects it and closes the worq and its issue.
+Then continue with `/orqen:implement <KEY>`. The rest of the flow is the usual one (the PR, QA testing with `/orqen:test`, senior `/orqen:approve`). There is no delivery or client acceptance: when a person merges the PR by hand, orqen detects it and closes the worq and its issue.
