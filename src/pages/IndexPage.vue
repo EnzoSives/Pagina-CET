@@ -240,7 +240,8 @@ const goToCalendario = () => {
   background-position: bottom;
   display: flex;
   align-items: center;
-  justify-content: start;
+  justify-content: center;
+  text-align: center;
   color: white;
   margin: 0;
   padding: 0;
@@ -252,7 +253,7 @@ const goToCalendario = () => {
   inset: 0;
   background:
     linear-gradient(180deg, rgba(8, 12, 28, 0.35) 0%, rgba(8, 12, 28, 0) 30%, rgba(8, 12, 28, 0.25) 100%),
-    linear-gradient(105deg, rgba(8, 12, 28, 0.82) 0%, rgba(15, 23, 42, 0.45) 40%, rgba(15, 23, 42, 0) 75%);
+    radial-gradient(ellipse at center, rgba(8, 12, 28, 0.72) 0%, rgba(15, 23, 42, 0.5) 45%, rgba(15, 23, 42, 0.2) 100%);
 }
 
 .hero-blobs {
@@ -302,14 +303,17 @@ const goToCalendario = () => {
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-left: 60px;
+  padding-left: 40px;
   padding-right: 40px;
+  width: 100%;
   max-width: 780px;
+  margin: 0 auto;
 }
 
 .hero-eyebrows {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 24px;
 }
@@ -358,12 +362,13 @@ const goToCalendario = () => {
   font-size: 1.3rem;
   color: rgba(255, 255, 255, 0.88);
   max-width: 520px;
-  margin: 0 0 36px;
+  margin: 0 auto 36px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
