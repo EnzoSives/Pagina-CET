@@ -14,3 +14,4 @@ This request can be resolved through SQL, data cleanup, a restart, or a configur
    - `impact`, `system`, and `risks` describing impact, affected systems, and risks.
 4. `orqen complete` rejects unsafe SQL or an output with missing rollback or verification.
 5. If the cause is a code defect, run `orqen block` and explain why the request needs a development lane.
+6. With a person present, after `orqen complete` show them the full script (in a ```sql block), the manual steps and the rollback in the conversation: the approval is given there, not on the ticket. When they approve, record it with `orqen decide <KEY> approve`; once they applied it, ask how it went and record it with `orqen decide <KEY> approve "<result>"` (or `reject "<what failed>"`).

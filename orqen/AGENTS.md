@@ -19,7 +19,7 @@ The 9 steps, one command each (the person starts it in their agent or in the des
 |---|------|---------|--------------|
 | 1 | everyone | `/orqen:list worqs` (`orqen list worqs`) | Advances what is already decided and lists the work by role. Takes nothing. |
 | 2 | support (L1) | `/orqen:support <KEY>` | Answers the client or escalates to the analyst. |
-| 3 | analyst (L2) | `/orqen:analyze <KEY>` | Interview, acceptance criteria, lane, spec; creates the issue. |
+| 3 | analyst (L2) | `/orqen:analyze <KEY>` | Interview, acceptance criteria, lane, spec and implementation plan approval. Creates the issue. |
 | 4 | development | `/orqen:list worqs --stage DEVELOPMENT` | Worqs in development; the ones that came back with changes are marked. |
 | 5 | development | `/orqen:implement <KEY>` | Implements after the plan is approved and runs the change's tests; the request moves to `TESTING` and the agent opens the PR. |
 | 6 | development | `/orqen:pr <KEY>` | Explains the changes and opens (or updates) the PR. |
@@ -49,14 +49,20 @@ orqen works alongside the person; it does not replace them. While someone is on 
   and `orqen block`.
 - **A gate held by the person in front of you is decided in the conversation.** When they are the analyst, QA, or the
   senior, ask for their decision and record it yourself with the orqen command (`orqen testing`, `orqen approve --changes`, …). The PR is the exception: it is approved only on GitHub, by the senior.
-  `/approve` and `/reject` on the ticket are for the client and for approvers who are not in the conversation: when a gate
-  waits for them, say in one line who has to act and where, and stop.
+  The team's gates are never sent to the ticket: the operational script's approval (`EXECUTION_APPROVAL`), how applying it
+  went (`APPLICATION`) and unblocking (`BLOCKED`) are decided in the conversation and recorded with
+  `orqen decide <KEY> approve|reject "<text>"`. In `EXECUTION_APPROVAL` and `APPLICATION`, first show the full script
+  and manual steps from `orqen gate <KEY>` (in a ```sql block) so the person can read it and run it, then ask. If orqen
+  says the person lacks the role, tell them who has it. Only the client's gates (`WAITING_CLIENT`, `ACCEPTANCE`) are answered
+  on the ticket: when one waits, say in one line that the client answers there, and stop.
 - **Tell the person about orqen's version notices.** When an orqen command ends with `[orqen] aviso`/`[orqen] notice` (a newer
   orqen, or this project's kit behind or ahead of the CLI), say it in one line with the command it gives, and go on with the task.
 - **Always propose the next step.** Never end a turn with only a summary: when what comes next is yours, do it; when it
   needs the person (a decision, a gate, someone else), end the message with the options as a numbered list, one per line
   (`1. **<the action>** — <what happens if chosen>`), the recommended one first. Orqen Studio turns each line into a button that
   shows only that line, so it must make sense on its own: never `Opción A`, a bare number or a bare `Sí` (the button would say nothing).
+  **Numbers are only for those options.** Anything else listed in a message (a plan, steps, criteria, findings) goes as bullets
+  (`- …`), never `1.` / `2.`: a numbered list anywhere else is taken for options, or hides the real ones.
 - **If orqen refuses to take a worq because someone has it**, tell the person exactly what it said: another person has the task (name them),
   or they are already working on it in another session (continue there). Offer `orqen release <KEY>` only when they confirm that
   session or person is no longer working on it; never release it on your own.
@@ -65,7 +71,7 @@ orqen works alongside the person; it does not replace them. While someone is on 
   recommendation (use your tool's question picker if it has one, such as `AskUserQuestion` in Claude Code).
 - **After each step, report in a few lines what you did and what comes next.**
 - When nobody can answer (`human_present: false`, unattended `orqen cycle`): do not guess. If the doubt changes the outcome,
-  run `orqen block <KEY> "<specific question>"`; orqen posts it on the ticket and a person answers with `/approve <answer>`.
+  run `orqen block <KEY> "<specific question>"`; orqen posts it on the ticket and a person unblocks it from orqen with the answer.
 
 ### Support (optional)
 
@@ -97,11 +103,12 @@ The analyst can still take a `NEW` request directly with `orqen analyze`, and ca
    | `full` | Broader changes involving architecture, data, integrations, security, or billing | Full OpenSpec proposal, specs, design, and tasks |
 
    With `light` or `full`, `orqen lane <KEY> <lane>` prepares a branch and change. Write the spec with the analyst under `openspec/changes/`.
-4. Run `orqen complete <KEY> <output.json>`. Once validation passes, orqen creates the issue (when `connectors.issues` is configured), links it to the request, and writes the record under `orqen/worqs/<KEY>/`. The request is the conversation with the customer; the issue tracks implementation (`connectors.issues.transitions`). Rejected customer acceptance starts a new analysis round and a new issue.
+4. For development, present the implementation plan and wait in ANALYSIS. Revise it if requested. Only explicit approval of the current plan allows `plan_approved: true`. Do not ask again in DEVELOPMENT unless the plan changes.
+5. Run `orqen complete <KEY> <output.json>`. Once validation passes, orqen creates the issue (when `connectors.issues` is configured), links it to the request, and writes the record under `orqen/worqs/<KEY>/`. The request is the conversation with the customer; the issue tracks implementation (`connectors.issues.transitions`). Rejected customer acceptance starts a new analysis round and a new issue.
 
 ### Operational work
 
-For a data correction, restart, configuration change, or other work without code changes, set `route: operational` and `lane: direct`. The workflow is:
+For a data correction, restart, configuration change, or other work without code changes, set `route: operational` and `lane: operational`. The workflow is:
 
 ```text
 ANALYSIS → EXECUTION → EXECUTION_APPROVAL → APPLICATION → VERIFICATION → ACCEPTANCE → CLOSED
@@ -116,7 +123,7 @@ Propose the steps, rollback, and read-only verification. A person authorized by 
 - Run `orqen complete <KEY> <output.json>` when the output is ready. Correct validation errors and retry until the command reports success. Stop after completing the stage.
 - If the context has a `resume` section, an earlier attempt at this stage was cut short (timeout, crash, closed session). **Do not start over**: read `why`, look at `git status` and `git diff` for `uncommitted_files` (`restored_files` are the ones orqen put back from its checkpoint), keep what is right, tick the tasks already done and continue from where it stopped. With a person present, tell them what you found before you go on.
 - If `orqen complete` of the implementation reports credentials in the changes, take them out (an environment variable, the project's secret store), tell the person to rotate any that was real, and retry. Put `orqen:allow-secret` on a line only when it is clearly a fake value, such as a test fixture.
-- If you cannot proceed, run `orqen block <KEY> "<specific reason>"`. Human reviewers use `/approve` or `/reject <reason>` on the ticket.
+- If you cannot proceed, run `orqen block <KEY> "<specific reason>"`. A person unblocks it from orqen (`orqen decide <KEY> approve "<what to do>"`).
 - orqen writes `state.json`, `log.md`, and `round-N/analysis.md` and `.json` under `orqen/worqs/<worq>/`. Where the spec lives depends on the lane:
   the **fast lane** (`direct`) keeps its artifacts in the worq, `round-N/fast-lane-plan.md` (what changes, criteria, plan, decisions) and
   `round-N/fast-lane-tasks.md` (the plan as checkboxes, ticked during development); `light` and `full` use OpenSpec (`openspec/changes/<change>/`)
@@ -208,23 +215,4 @@ Each Worq runs in the project folder on its own branch (branch mode, the default
 
 Stack detected during initialization:
 
-Aplicación frontend única (pagina-cet) en TypeScript con Quasar y Vite, que se instala con npm y no necesita servicios locales. Las pruebas automáticas no existen: el script de test es un placeholder, así que la verificación usa el build.
-
-| Component | Type | Path | Technology | Port |
-|---|---|---|---|---|
-| pagina-cet | frontend | `.` | typescript / quasar | 9000 |
-
-How it starts:
-- pagina-cet: `npm run dev` → :9000
-
-Tests:
-- build: `npm run build`
-
-Notes:
-- El script "test" de package.json es un placeholder ("No test specified" con exit 0); no hay pruebas unitarias, de integración, e2e ni visuales en el repositorio, así que no se propone ningún comando de test real.
-- El puerto 9000 es el valor por defecto de quasar dev; no se pudo confirmar porque quasar.config.js no aparece en el árbol del repositorio (truncado).
-- La versión de Node detectada ('28') no se pudo confirmar con la evidencia disponible (no hay .nvmrc, .node-version ni engines visible); por eso herramientas queda vacío.
-- El backend y los servicios de Firebase (src/firebase.js, src/firebase2.js) y de n8n (@n8n/chat, AgenteN8N.vue) son externos al repositorio y no aparecen en el árbol como servicios locales; no se pudieron confirmar sus variables de configuración porque no hay .env.example visible.
-- El script 'lint' (eslint) y 'format' (prettier) existen, pero no son pruebas; no se han incluido en tests.
-- README indica que el build PWA es 'npx quasar build -m pwa'; no se propone como comando de verificación principal.
-- No hay CI visible en la evidencia, por lo que ci queda vacío.
+_No stack detected. Fill in `stack` in `orqen/config.yaml`._
