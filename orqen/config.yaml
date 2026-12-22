@@ -13,6 +13,11 @@ workflow:
     gate: github
   devel_branch: dev
   hotfix_branch: main
+  # hours a worq may stay in each stage before it is overdue (Studio warns whoever it waits for); absent = no limit
+  sla_hours:
+    ANALYSIS: 72
+    TESTING: 48
+    CODE_REVIEW: 48
 agent:
   command: claude -p --permission-mode acceptEdits
 openspec:
