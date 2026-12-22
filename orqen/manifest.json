@@ -1,22 +1,22 @@
 {
-  "kit": "0.1.128",
+  "kit": "0.1.139",
   "archivos": {
-    "orqen/stages/analysis.md": "85de385a0c3df8c8",
+    "orqen/stages/analysis.md": "02da4397450410cc",
     "orqen/stages/delivery.md": "32181144a5534be5",
-    "orqen/stages/development.md": "6b65128c85f0bff0",
-    "orqen/stages/execution.md": "0b5e9f41ddac12eb",
-    "orqen/stages/specification.md": "1a637099e96ef3bd",
+    "orqen/stages/development.md": "66d96eb9a5a04f08",
+    "orqen/stages/execution.md": "91a46b4bdfaf1569",
+    "orqen/stages/specification.md": "d94369e825f92e45",
     "orqen/stages/support.md": "db65c452602d9dad",
     "orqen/stages/testing.md": "69d6e0cf6dbf76ef",
     "orqen/stages/verification.md": "cbdfcff8cfabcb31",
     "orqen/plugin/.claude-plugin/plugin.json": "fd9f97c01a45cf8b",
-    "orqen/plugin/commands/analyze.md": "7468643311a19c45",
+    "orqen/plugin/commands/analyze.md": "b7844becdab2add1",
     "orqen/plugin/commands/approve.md": "e6925a5b4bc203f7",
     "orqen/plugin/commands/ask.md": "feab3cdd5079c2a9",
     "orqen/plugin/commands/code-review.md": "8449a047365b4259",
     "orqen/plugin/commands/e2e-review.md": "be9d3d78c5490fd9",
     "orqen/plugin/commands/env.md": "1eec81847a7fee74",
-    "orqen/plugin/commands/implement.md": "9c35552ec4cf24f4",
+    "orqen/plugin/commands/implement.md": "91d668f3efa3c18e",
     "orqen/plugin/commands/list.md": "9cb59ce318d3851e",
     "orqen/plugin/commands/new_worq.md": "874b41b734900ae1",
     "orqen/plugin/commands/pr.md": "1b860c718fd6641d",
@@ -29,7 +29,7 @@
     "orqen/plugin/commands/knowledge.md": "9b8aed11487bebb4",
     "orqen/plugin/commands/readme.md": "396c57f2a6609dd2",
     "orqen/plugin/commands/accept.md": "727f6e311240041b",
-    "orqen/plugin/commands/test.md": "20da2ad39bd6ee14",
-    "orqen/AGENTS.md": "3ed9fd61c6a9fa8e"
+    "orqen/plugin/commands/test.md": "506cc5e5451da2d4",
+    "orqen/AGENTS.md": "c38f37b402335a0a"
   }
 }

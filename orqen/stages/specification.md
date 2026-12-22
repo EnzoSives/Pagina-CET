@@ -2,7 +2,7 @@
 
 > If `human_present` is `true`, run the commands yourself, tell the person what you are about to do, wait for their OK at each decision that is theirs, and ask them about any doubt (see "Working with the person" in orqen/AGENTS.md). If it is `false`, run `orqen block` for any doubt that changes the outcome.
 
-`orqen lane` created the branch and change. Work with the analyst to complete the artifacts. You are still in `ANALYSIS`. Once the spec passes validation, produce the analysis output with `spec`, `ready`, and `analyst_ok`.
+`orqen lane` created the branch and change. Work with the analyst to complete the artifacts. You are still in `ANALYSIS`. Once the spec passes validation, present the implementation plan from the tasks and wait for approval in ANALYSIS. Only then submit `spec`, `ready`, `analyst_ok` and `plan_approved: true`.
 
 1. Use `openspec-propose` or `/opsx:propose` if available. Otherwise, use `openspec status --change <change> --json` for the artifact order. For each ready artifact, run `openspec instructions <artifact> --change <change> --json` and write to `resolvedOutputPath` following the template, instructions, and rules. Produce the proposal, spec deltas, design, and tasks. Write them in the configured language (`language` in the context; Spanish if it is `es`), keeping OpenSpec's structural headings and keywords (`Requirement`, `Scenario`, WHEN/THEN, SHALL/MUST) in English.
 2. Follow the approved lane:

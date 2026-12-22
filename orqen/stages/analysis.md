@@ -20,22 +20,26 @@ A human analyst leads this stage. Use the `orqen:grilling` skill when available,
 
 ### 3. Confirm the analysis and lane
 
-Summarize the proposed work, out-of-scope items, risks, and observable acceptance criteria in the configured language. Use Dado/Cuando/Entonces for Spanish and Given/When/Then for English. Ask for explicit approval of the analysis, then propose a lane and ask the analyst to confirm it.
+Summarize the proposed work, out-of-scope items, risks, and observable acceptance criteria in the configured language. Use Dado/Cuando/Entonces for Spanish and Given/When/Then for English. Ask for explicit approval of the analysis, then propose a lane and ask the analyst to confirm it. **The lane comes before anything about branches**: `operational` changes no files, so it has no branch and no PR. Only after a development lane is confirmed (`direct`, `light`, `full`) and with `work_type.ask: true`, ask about urgency following `work_type.how` in plain words; never for `operational` or `hotfix`, or if the choice is already recorded.
 
 | Lane | When | Output |
 | --- | --- | --- |
-| Operational (`route: operational`) | A data correction, SQL script, restart, or configuration change | No branch or spec. A person approves and applies the steps, followed by verification |
+| Operational (`operational`, with `route: operational`) | A data correction, SQL script, restart, or configuration change | No branch or spec. A person approves and applies the steps, followed by verification |
 | Direct (`direct`) | One component, roughly four hours or less, low risk, no contract change | An ordered plan and acceptance criteria |
+| Hotfix (`hotfix`) | An emergency in production that cannot wait for the next release of the development branch | Like direct: an ordered plan and acceptance criteria. The worq's branch starts from the project's hotfix branch (`workflow.hotfix_branch`) and its PR goes there. It goes through every stage |
 | Lightweight (`light`) | One or two capabilities, roughly two days or less, no architectural decisions | A proposal, spec deltas, a short design, and tasks |
 | Full (`full`) | Broader scope, migrations, integrations, security, billing, or architectural risk | A complete proposal, specs, design, and tasks |
 
-When unsure, recommend the more rigorous lane and explain why. Once the analyst confirms, set `analyst_ok: true`.
+When unsure, recommend the more rigorous lane and explain why. Propose `hotfix` only for a real emergency, and only when the project has a hotfix branch. If the worq was created as an emergency change (`"hotfix": true` in its record, `state.json` in the worq's folder), propose `hotfix` unless the analysis shows it is not an emergency. Once the analyst confirms, set `analyst_ok: true`.
 
-### 4. Produce the output
+The worq has no branch until its lane is decided: it is born then, from the development branch or, for `hotfix`, from the hotfix branch. Until then orqen keeps the files of this stage in the worq's shared record.
+
+### 4. Confirm the plan and produce the output
 
 - For `light` or `full`, run `orqen lane <KEY> <lane>` and write the OpenSpec artifacts with the analyst. orqen prepares the branch and commits the spec.
+- For development, present the implementation plan (files, order, tests and assumptions) and wait in ANALYSIS. If the person requests changes, revise it and ask again. Only set `plan_approved: true` after explicit approval of this plan. Until then, do not submit the output or start coding. This decision is separate from the lane choice and is not a customer question.
 - Include `summary`, `type`, `acceptance_criteria`, `affected_capabilities`, `decisions`, `risks`, and `open_questions` as required by the JSON schema.
-- Set `ready: true` and `analyst_ok: true` and provide `route`, `lane`, and `lane_rationale` once confirmed. For operational work, use `lane: "direct"`.
-- For direct development, include the ordered `plan` and `estimated_hours`. For a spec change, include `spec` with its assigned `change`, `summary`, and `assumptions`.
+- Set `ready: true` and `analyst_ok: true` and provide `route`, `lane`, and `lane_rationale` once confirmed. For operational work, use `route: "operational"` and `lane: "operational"`.
+- For direct and hotfix development, include the ordered `plan` and `estimated_hours`. For a spec change, include `spec` with its assigned `change`, `summary`, and `assumptions`.
 
 `orqen complete` validates the JSON and any spec and task estimates, then creates and links the issue (if configured), records the analysis in `orqen/worqs/<KEY>/`, and advances the request. Leave `orqen/state/` and Git operations to orqen.
