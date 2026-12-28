@@ -5,6 +5,7 @@
 Use the plan approved in Analysis without asking twice. If `previous_stages.ANALYSIS.plan_approved` is missing or the plan changes, get explicit approval before coding. The context includes the branch (`branch`), lane (`lane`), linked issue (`issue`), and tasks (`tasks`).
 
 1. Read `previous_stages.ANALYSIS` and consult the worq's folder (`orqen/worqs/<worq>/`, in the context) for details.
+   With `split.builds_on`, those worqs were developed before this one: use what they added instead of doing it again. If it is not in the branch, say so before coding. One with `elsewhere: true` was done in another project: ask the person whether it is available where you develop, and what it gives.
 2. For `light` or `full`, follow OpenSpec's apply workflow using `openspec-apply-change`, `/opsx:apply`, or `openspec instructions apply --change <change> --json`. Read the proposal, design, specs, and tasks, and check off each completed task in `tasks.md`. `orqen complete` rejects incomplete tasks.
 3. For `direct` (fast lane), its artifacts live in the worq, not in OpenSpec: implement `fast_lane.plan` (`orqen/worqs/<KEY>/round-N/fast-lane-plan.md`) in order and tick each task of `fast_lane.tasks` (`fast-lane-tasks.md`) as you finish it. Follow the repository conventions and its `AGENTS.md` and `CLAUDE.md`.
 4. Write **unit tests** for the code you change and, where the project has them, **end-to-end tests for the Scenarios or acceptance criteria this change adds or modifies**. Name tests so their coverage is recognizable.
