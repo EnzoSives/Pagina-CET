@@ -2,8 +2,8 @@
 # Tokens never go here: they live in ~/.orqen/credentials.env. How the project starts is in orqen/environment.yaml.
 version: 1
 orqen:
-  cli: 0.1.140
-  kit: 0.1.140
+  cli: 0.2.4
+  kit: 0.2.4
 project:
   name: pagina-cet
   base_branch: dev

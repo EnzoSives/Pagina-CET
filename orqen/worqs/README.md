@@ -5,5 +5,6 @@ the PR and the record of every stage). It is identified by its ID (the project's
 
 The folder includes `state.json` (a snapshot of the whole worq, which orqen uses to recover it on another machine), `log.md`, and the
 output of each stage by round (`round-1/analysis.md`, `support.md`, `devel-pr.md`, the reviews…). orqen writes it and commits it with the request branch.
+While the worq has no branch (support, analysis) the same files wait in `orqen/state/worqs/JSAT-12/`, which git ignores.
 
 `orqen worqs` lists the worqs on this machine and `orqen worq <KEY>` shows one.
