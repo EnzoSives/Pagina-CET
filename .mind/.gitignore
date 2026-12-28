@@ -1,0 +1,6 @@
+# lo que genera la app de mind en cada máquina
+/_indice.md
+/AGENTS.md
+/.mind/*
+!/.mind/vault.json
+/.obsidian/
