@@ -2,8 +2,8 @@
 # Tokens never go here: they live in ~/.orqen/credentials.env. How the project starts is in orqen/environment.yaml.
 version: 1
 orqen:
-  cli: 0.1.139
-  kit: 0.1.139
+  cli: 0.2.4
+  kit: 0.2.4
 project:
   name: pagina-cet
   base_branch: dev
@@ -13,6 +13,11 @@ workflow:
     gate: github
   devel_branch: dev
   hotfix_branch: main
+  # hours a worq may stay in each stage before it is overdue (Studio warns whoever it waits for); absent = no limit
+  sla_hours:
+    ANALYSIS: 72
+    TESTING: 48
+    CODE_REVIEW: 48
 agent:
   command: claude -p --permission-mode acceptEdits
 openspec:

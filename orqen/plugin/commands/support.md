@@ -22,9 +22,9 @@ Handle the customer request in `$ARGUMENTS` with the support person who invoked 
    orqen support <KEY> --agent support
    ```
    If this fails, explain the reason to the person and stop.
-3. Read the request and comments (`orqen comments <KEY>`: it lists the images the client attached as local files; open them with your file tool, they often are the request), then look for the answer: similar requests, the documented behavior in `openspec/specs/`, and the code when needed. Report what you found.
-4. Agree the outcome with the person: `resolved` (the customer can be answered without changes) or `escalate` (the analyst must take it). When unsure, recommend `escalate`.
-5. Draft the reply to the customer (or the escalation summary for the analyst), show it, and adjust it until the person approves it.
+3. Read the request and comments (`orqen comments <KEY>`: it lists the images the client attached as local files; open them with your file tool, they often are the request), then look for the answer on your own: similar requests, the documented behavior in `openspec/specs/`, and the code. Do not stop to ask the person while you search.
+4. Choose the outcome following the stage guide: `resolved` when you can back an answer with evidence and the customer can follow it without the team changing anything; `escalate` when the team must change something or you found no evidence for an answer. Try to resolve first.
+5. Bring the person one complete proposal: the outcome and why, what you checked, any assumption they should confirm, and the reply to the customer (or the escalation summary for the analyst, with the parts the stage guide lists). Adjust it until the person approves it.
 6. Write the JSON output with `support_ok: true` and submit it:
    ```sh
    orqen complete <KEY> <output.json> --agent support

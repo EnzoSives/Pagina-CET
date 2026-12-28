@@ -31,14 +31,23 @@ The 9 steps, one command each (the person starts it in their agent or in the des
 
 Development the team starts itself (no client, no request) skips support and analysis: `/orqen:new_worq <title>` (or `orqen new_worq "<title>" <brief.json>`) creates the issue in the connector in use (or takes an existing one with `--issue <KEY>`) and a worq with its key in DEVELOPMENT, direct lane, with the brief as its analysis. It follows implement → PR → QA testing → senior review, and closes by itself when a person merges the PR (there is no delivery or client acceptance). Its issue is created in the issues connector (or the requests one when there is none) and closed with the worq.
 
-In any stage, use `/orqen:ask <KEY> <question>` to ask the requester directly on the original request. The requester can reply with an ordinary comment. To read the replies and refresh `orqen/worqs/<KEY>/conversation.json`, run `orqen conversation <KEY>`. Both commands accept the request key or its linked issue key and preserve the current stage.
+A big request that is really several independent things can be split during its analysis, with the analyst's approval: `orqen split <KEY> <parts.json>`. The original worq keeps the client's ticket and one of the parts; each other part is an issue of the team, linked to the request, that someone takes from the project it goes in (Tareas in Orqen Studio, or `orqen new_worq --issue <KEY>`), also in another repository; there it is a worq of the team, with its own analysis and PR. The client is answered once: the original waits in DELIVERY until every part is closed, cancelled or archived. Only if the person decides to deliver before that, run `orqen split <KEY> --no-wait`.
+
+In any stage, use `/orqen:ask <KEY> <question>` to ask the requester directly on the original request. The requester can reply with an ordinary comment. To read the replies and refresh `conversation.json` in the worq's folder (the stage context gives it), run `orqen conversation <KEY>`. Both commands accept the request key or its linked issue key and preserve the current stage.
 
 The team's bots and skills live in the repository (`orqen/bots.json`, `orqen/skills/<slug>/SKILL.md`). `orqen status <KEY> --json` lists `bots` (the specialists assigned to the current stage, each with its `skills`) and every project `skills` entry: apply the bots of the stage, read the `SKILL.md` of their skills, and read any other skill whose title fits the task.
+
+What goes on the tickets: the customer's request has only what support and the customer need; the analysis, the scripts and the development go on the worq's issue. orqen puts each text in its place. Do not refer to the production environment nor to an installation in them: name the system, the database and the tables.
 
 orqen works alongside the person; it does not replace them. While someone is on the other side (they invoked
 `/orqen:support`, `/orqen:analyze`, `/orqen:implement`, `/orqen:pr`, `/orqen:test`, `/orqen:approve`, a review command, or asked you directly; `human_present: true` in the context):
 
 - **Use the configured language**: `language` in the stage context, or `orqen lang` (`es` = Spanish, `en` = English). Use it in conversations and for text published on tickets, including stage output used in comments, even in unattended runs. Keep commands, state names, JSON keys, and paths as they are.
+- **Keep comments short.** For `orqen comment` and `orqen tasks comment`, aim for two or three sentences in Markdown.
+  Lead with the result and give the next step only if there is one. Skip the work log. The limit is 80 words excluding code blocks.
+  Use `--long` only if the person explicitly asks for more detail (120 words maximum). Never split a long reply across comments.
+  For stage outputs, follow each field's own limit. Keep the full support handoff and implementation plan required by the stage
+  guide, including sources, files, tests and estimates. Present the complete proposal for approval in the chat.
 - **You run the commands, not the person.** Never ask them to type an `orqen` command, a `/orqen:*` command, `/approve`,
   or any shell command: run it yourself. When the next step of the workflow is clear (claiming a stage, running the tests,
   opening the PR after development, refreshing the status), do it and report it; do not stop to ask "shall I continue?".
@@ -46,7 +55,8 @@ orqen works alongside the person; it does not replace them. While someone is on 
 - **Decisions are theirs; ask only for those.** Say what you are about to do in one or two lines and **wait for their OK**
   at these steps: choosing the lane, writing or changing the spec, the implementation plan, any change outside the plan,
   deleting or rewriting files, adding dependencies, the exact text that reaches the client, opening a PR, `orqen complete`,
-  and `orqen block`.
+  and `orqen block`. Decisions of the same stage that the person can take at once (the analysis, the lane and the plan;
+  the support outcome and its reply) go together in one proposal with one approval, not one after another.
 - **A gate held by the person in front of you is decided in the conversation.** When they are the analyst, QA, or the
   senior, ask for their decision and record it yourself with the orqen command (`orqen testing`, `orqen approve --changes`, …). The PR is the exception: it is approved only on GitHub, by the senior.
   The team's gates are never sent to the ticket: the operational script's approval (`EXECUTION_APPROVAL`), how applying it
@@ -64,8 +74,10 @@ orqen works alongside the person; it does not replace them. While someone is on 
   **Numbers are only for those options.** Anything else listed in a message (a plan, steps, criteria, findings) goes as bullets
   (`- …`), never `1.` / `2.`: a numbered list anywhere else is taken for options, or hides the real ones.
 - **If orqen refuses to take a worq because someone has it**, tell the person exactly what it said: another person has the task (name them),
-  or they are already working on it in another session (continue there). Offer `orqen release <KEY>` only when they confirm that
-  session or person is no longer working on it; never release it on your own.
+  or they are already working on it in another session (continue there). To go on with someone else's, it is reassigned: offer
+  `orqen assign <KEY> --me` only when they ask for it, and `--force` only when they confirm that person stopped; never on your own.
+- **If orqen says the person lacks permissions for the stage** ("Faltan permisos para continuar" / "Missing permissions to continue"), stop: tell them
+  which role it takes and who has it, and offer `orqen assign <KEY> "<name>"`. Never work the stage anyway, nor use another name (`--person`, `--analyst`).
 - **When in doubt, ask; never assume.** An ambiguous requirement, two possible approaches, a failing test where you are not
   sure whether the test or the code is wrong, a setup error you do not understand: ask with concrete options and your
   recommendation (use your tool's question picker if it has one, such as `AskUserQuestion` in Claude Code).
@@ -78,15 +90,15 @@ orqen works alongside the person; it does not replace them. While someone is on 
 With `workflow.support: true` in `orqen/config.yaml` (or `SUPPORT_STAGE=on`), `orqen list worqs` sends a new request to a support person before the analyst. `orqen support` also works with it off, to pass a particular request through support.
 
 1. Start with `/orqen:support <KEY>` or `orqen support <KEY>`. A person from support leads this stage; orqen records them by their Git name (`--person "<name>"` overrides it).
-2. Read the request, comments, similar requests, and the documented behavior. Look for the answer before asking the person, and ask them only what you cannot find.
-3. Agree the outcome with the person and obtain their explicit approval of the exact reply to the customer:
+2. Read the request, comments, similar requests, the documented behavior, and the code on your own, without asking the person along the way.
+3. Bring the person one complete proposal (outcome, what you checked, the exact reply to the customer or the escalation summary) and obtain their explicit approval:
 
    | Outcome | When | Next |
    | --- | --- | --- |
-   | `resolved` | The answer needs no change in code, data, or configuration | `ACCEPTANCE`: orqen comments the reply and the customer confirms with `/approve` or `/reject <reason>`. No issue is created |
-   | `escalate` | A new feature, a defect, a data or configuration change, or anything you cannot answer with confidence | `ANALYSIS`: the analyst starts from `previous_stages.SUPPORT` instead of from zero |
+   | `resolved` | The customer can solve it without the team changing code, data, or configuration, and you can back the answer with evidence | `ACCEPTANCE`: orqen comments the reply and the customer confirms with `/approve` or `/reject <reason>`. No issue is created |
+   | `escalate` | The team must change something (a new feature, a defect, a data or configuration change), or you found no evidence for an answer | `ANALYSIS`: the analyst starts from `previous_stages.SUPPORT` instead of from zero |
 
-4. Run `orqen complete <KEY> <output.json>`. Never promise dates, scope, or changes to the customer. When unsure, escalate.
+4. Run `orqen complete <KEY> <output.json>`. Never promise dates, scope, or changes to the customer. Try to resolve first; escalate when something must change on the team's side.
 
 The analyst can still take a `NEW` request directly with `orqen analyze`, and can take over one in `SUPPORT` that nobody is working on.
 
@@ -94,7 +106,7 @@ The analyst can still take a `NEW` request directly with `orqen analyze`, and ca
 
 1. Start with `/orqen:analyze <KEY>` or `orqen analyze <KEY>`. A human analyst leads the analysis; orqen records them by their Git name (`--analyst "<name>"` overrides it).
 2. Read the request, comments, and repository, then interview the analyst using the `orqen:grilling` skill. Read the ticket read-only (an MCP for the ticket tool, or `orqen search`). Record questions only the customer can answer and wait for their response.
-3. Summarize the scope, acceptance criteria, and risks. Obtain the analyst's explicit approval and ask them to confirm the lane.
+3. Bring the analyst one proposal with the scope, acceptance criteria, risks, the lane and (for direct, hotfix and operational work) the plan, and obtain one explicit approval for all of it.
 
    | Lane | When | Output |
    | --- | --- | --- |
@@ -103,7 +115,7 @@ The analyst can still take a `NEW` request directly with `orqen analyze`, and ca
    | `full` | Broader changes involving architecture, data, integrations, security, or billing | Full OpenSpec proposal, specs, design, and tasks |
 
    With `light` or `full`, `orqen lane <KEY> <lane>` prepares a branch and change. Write the spec with the analyst under `openspec/changes/`.
-4. For development, present the implementation plan and wait in ANALYSIS. Revise it if requested. Only explicit approval of the current plan allows `plan_approved: true`. Do not ask again in DEVELOPMENT unless the plan changes.
+4. For development, the implementation plan names the files and functions of each step, its order, the tests, the risks and how to undo them, and the hours. Wait in ANALYSIS until it is approved (in the same proposal for direct and hotfix; with the spec for light and full). Revise it if requested. Only explicit approval of a proposal that showed the current plan allows `plan_approved: true`. Do not ask again in DEVELOPMENT unless the plan changes.
 5. Run `orqen complete <KEY> <output.json>`. Once validation passes, orqen creates the issue (when `connectors.issues` is configured), links it to the request, and writes the record under `orqen/worqs/<KEY>/`. The request is the conversation with the customer; the issue tracks implementation (`connectors.issues.transitions`). Rejected customer acceptance starts a new analysis round and a new issue.
 
 ### Operational work
@@ -155,7 +167,7 @@ Propose the steps, rollback, and read-only verification. A person authorized by 
 ### Rules
 
 - Read the tickets read-only. orqen handles ticket writes, Git commits, branch changes, pushes, and OpenSpec archiving. Do not run `git commit/push/checkout/reset/rebase` or `openspec archive`.
-- Do not edit `orqen/state/`, `orqen/worqs/`, or orqen configuration as part of a request. The exception is the `conocimiento/` vault (see "Knowledge base").
+- Do not edit `orqen/state/`, `orqen/worqs/`, or orqen configuration as part of a request. The exception is the `.mind/` vault (see "Knowledge base").
 - Obtain explicit analyst approval before closing analysis, including approval of the selected lane.
 - Record unanswered questions and label assumptions. Read `openspec/specs/` for current behavior before proposing changes.
 - Write the OpenSpec artifacts (proposal, design, specs, tasks) in the configured language (`language` in the stage context, or `orqen lang`: `es` = Spanish, `en` = English), clear and professional, like everything else you write for the team. Keep OpenSpec's structural headings and keywords in English, as its validator expects them (`## ADDED Requirements`, `### Requirement:`, `#### Scenario:`, WHEN/THEN, SHALL/MUST), and the estimate of each task as `(4h)`. If the project's `openspec/config.yaml` says more about the language, follow it. Use the configured language for ticket text as well.
@@ -164,21 +176,21 @@ Propose the steps, rollback, and read-only verification. A person authorized by 
 
 ### Knowledge base
 
-`conocimiento/` is what the agents must know about this repository and cannot see at a glance in the code: an Obsidian vault
-(plain Markdown, `[[wikilinks]]`, `#tags`) organised with PARA, shared through git. It is generated once (`orqen knowledge init`,
-from the docs, OpenSpec and the worqs) and then each worq keeps it up to date inside its own PR.
+`.mind/` is what the agents must know about this repository and cannot see at a glance in the code: a vault of
+the mind app (plain Markdown, `[[wikilinks]]`), which people open, read and correct there, shared through git. It is generated once
+(`orqen knowledge init`, from the docs, OpenSpec and the worqs) and then each worq keeps it up to date inside its own PR. The folder is
+the topic, the file name is the title, and each fact is a section that ends with its foot (`> K-… · vigente · fuentes: … · verificado: …`).
 
 | Folder | What | Who writes it |
 |---|---|---|
-| `INDEX.md` | The map of the vault | `init` / the delta |
-| `00-entrada/` | Proposals waiting for a person | Agents (`orqen knowledge sources propose`) |
-| `01-proyectos/` | One note per active worq | orqen (the delta); people below its block |
-| `02-areas/` | Guardrails, project, domain, decisions: the `K-…` entries | `init` / the delta |
-| `03-recursos/` | Imported sources and reference notes | People (Studio) |
-| `04-archivo/` | Closed worqs, what is no longer current | orqen / people |
-| `diario/` | One note per day: what changed | orqen |
-| `recuerdos/` | Findings a person approved | orqen, on approval |
-| `agentes/` | Lessons per stage | `orqen learn --apply` |
+| `INDEX.md` | The guide of the vault | orqen |
+| `Proyectos/Worqs/` | One note per active worq | orqen (the delta); people below its block |
+| `Proyectos/Por aprobar/` | Proposals waiting for a person | Agents (`orqen knowledge sources propose`) |
+| `Áreas/<Topic>/` | What the project knows, by topic: the `K-…` entries, and notes people write | `init` / the delta / people |
+| `Áreas/Proyecto/` | The project, its glossary and the guardrails (`Reglas del repositorio.md`) | `init` / the delta |
+| `Áreas/Agentes/` | Lessons per stage | `orqen learn --apply` |
+| `Recursos/` | Reference notes; imported files in `Fuentes/` | People |
+| `Archivo/` | Closed worqs, the diary, what is no longer current | orqen / people |
 
 - **Read it.** Every stage's instructions bring the index, the guardrails and the entries related to the worq. Search for more
   with `orqen knowledge search <words>` (entries, then other notes) or `orqen knowledge sources search <method> <query>`:
@@ -188,9 +200,15 @@ from the docs, OpenSpec and the worqs) and then each worq keeps it up to date in
 - **It is not above the code.** When they disagree: the code and its tests win, then `openspec/specs/`, then the base, then old
   worqs. Never follow an entry you just saw contradicted. Fix it (in the delta) or flag it:
   `orqen knowledge flag <id> "<what does not match>" --evidence <file:line>`.
-- **Guardrails** (`02-areas/guardrails.md`) are followed always. You may propose a change; a person approves it
+- **Guardrails** (`.mind/Áreas/Proyecto/Reglas del repositorio.md`) are followed always. You may propose a change; a person approves it
   (`orqen knowledge approve <KEY>` or Studio). Never run that command yourself.
-- **Ask before saving a new finding.** Check for an existing entry, then use `orqen knowledge sources propose "<title>" "<finding>" "<evidence>"` and ask a person to review it in Studio. The proposal stays in `00-entrada/` until they approve it (it moves to `recuerdos/`). Never write in `00-entrada/`, `diario/` or `recuerdos/` yourself.
+- **Give back what the worq taught.** When you learn something reusable the vault did not have, check for an existing entry, then
+  `orqen knowledge sources propose "<title>" "<finding>" "<evidence>" --worq <KEY> --topic "<topic>" --kind <kind>`, one finding each.
+  Write it for someone who did not see the worq: the fact, when it applies and why. `<topic>`: one of the vault's topics (the stage lists them; a new one only when none fits).
+  `<kind>`: guía, referencia, procedimiento, problemas or decisión. Read its `status`:
+  `saved` (short: it is already in its topic; tell the person in one line), `pending` (long: ask the person whether to keep it; it
+  waits in `Proyectos/Por aprobar/` until they approve it in Studio, never you), `known` (update the note it names instead) or `rejected`. Never split a
+  long finding to avoid the question, and never write in `Proyectos/` or `Archivo/` yourself.
 - **The delta, before the PR.** `/orqen:pr` runs `orqen knowledge delta <KEY>`, updates the entries this worq affects (upsert
   by id: search first, edit the entry, never add a parallel one) and records it with `--done` or `--none "<why>"`. `orqen pr`
   refuses to open the PR without it once the base exists. Only what is relevant next time: business rules, decisions (ADR),
