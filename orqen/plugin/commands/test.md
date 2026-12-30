@@ -8,7 +8,7 @@ Help the QA person who invoked this command test `$ARGUMENTS`. In `TESTING` a pe
 
 ## Rules
 
-- **Use the configured language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English) and use it for the conversation, the list of checks and every note. Keep commands, state names, and paths as they are.
+- **Use the configured language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English) and use it for the conversation, the list of checks and every note. Keep commands and paths as they are, and name stages as the app does («Conformidad», not `ACCEPTANCE`; the table is in "Working with the person" of `orqen/AGENTS.md`).
 - **Work with the person who invoked this command, and run every command yourself.** Never ask them to type an `orqen` command, a `/orqen:*` command, or a shell command. Before each decision that is theirs (see "Working with the person" in `orqen/AGENTS.md`), tell them what you are about to do and wait for their OK. When in doubt, ask them (with `AskUserQuestion` when available: concrete options plus your recommendation).
 - **Only the person says how a check went.** Mark a check (`orqen testing <KEY> check`) only with what they told you in this conversation: never because it "should" work, because a test passed, or because you read the code. If they are not sure, it stays pending.
 - **Do not change the code, the branch or the tests.** If a check fails, write down what happened with them; development fixes it in the next round. Read the tickets read-only.

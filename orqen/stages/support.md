@@ -35,6 +35,6 @@ A person from support leads this stage (first line). The goal is to answer the c
 
 ### 4. Propose once and get the approval
 
-Bring the person one complete proposal in a single message: the outcome and why, what you checked, any assumption you need them to confirm, and the exact text that will reach the customer (or the escalation summary). Ask for their approval or corrections; if they correct something, adjust and show it again. Only with their explicit approval set `support_ok: true`. Include `summary`, `checked`, `outcome`, `client_response`, and `escalation_summary` as required by the JSON schema.
+Bring the person one complete proposal in a single message: the outcome and why, what you checked, any assumption you need them to confirm, and the exact text that will reach the customer (or the escalation summary). Ask for their approval or corrections; if they correct something, adjust and show it again. With `resolved`, if the context has `delivery_order`, include its `say` in that message: the issue is finished first, and the customer is written to after. Only with their explicit approval set `support_ok: true`. Include `summary`, `checked`, `outcome`, `client_response`, and `escalation_summary` as required by the JSON schema.
 
 `orqen complete` validates the JSON, comments on the request, records `support.md` under `orqen/worqs/<KEY>/`, and advances it: `resolved` waits for the customer's `/approve` or `/reject <reason>`, and `escalate` moves to the analyst. A resolved request creates no issue. Leave `orqen/state/` and Git operations to orqen.

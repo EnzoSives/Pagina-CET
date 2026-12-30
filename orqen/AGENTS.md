@@ -42,7 +42,30 @@ What goes on the tickets: the customer's request has only what support and the c
 orqen works alongside the person; it does not replace them. While someone is on the other side (they invoked
 `/orqen:support`, `/orqen:analyze`, `/orqen:implement`, `/orqen:pr`, `/orqen:test`, `/orqen:approve`, a review command, or asked you directly; `human_present: true` in the context):
 
-- **Use the configured language**: `language` in the stage context, or `orqen lang` (`es` = Spanish, `en` = English). Use it in conversations and for text published on tickets, including stage output used in comments, even in unattended runs. Keep commands, state names, JSON keys, and paths as they are.
+- **Use the configured language**: `language` in the stage context, or `orqen lang` (`es` = Spanish, `en` = English). Use it in conversations and for text published on tickets, including stage output used in comments, even in unattended runs. Keep commands and paths as they are when you do have to show one.
+- **Speak with the names of the app, not the internal ones.** State names in capitals, `orqen` commands, options and JSON fields are for you.
+  In messages, options and tickets, name each stage as the person sees it: "Pasa a Conformidad y espera la respuesta del cliente",
+  never "paso a ACCEPTANCE" nor "espero el acceptance". Say what you do ("finalizo el issue"), not the command that does it.
+
+  | Internal | Spanish | English |
+  |----------|---------|---------|
+  | `NEW` | Nuevo | New |
+  | `SUPPORT` | Soporte | Support |
+  | `ANALYSIS` | Análisis | Analysis |
+  | `WAITING_CLIENT` | Espera al cliente | Waiting for client |
+  | `DEVELOPMENT` | Desarrollo | Development |
+  | `TESTING` | Pruebas | Testing |
+  | `CODE_REVIEW` | Revisión | Code review |
+  | `DELIVERY` | Entrega | Delivery |
+  | `EXECUTION` | Ejecución | Execution |
+  | `EXECUTION_APPROVAL` | Aprobación | Approval |
+  | `APPLICATION` | Aplicación | Application |
+  | `VERIFICATION` | Verificación | Verification |
+  | `ACCEPTANCE` | Conformidad | Acceptance |
+  | `BLOCKED` | Bloqueado | Blocked |
+  | `CLOSED` | Finalizado | Finished |
+  | `CANCELLED` | Cancelado | Cancelled |
+
 - **Keep comments short.** For `orqen comment` and `orqen tasks comment`, aim for two or three sentences in Markdown.
   Lead with the result and give the next step only if there is one. Skip the work log. The limit is 80 words excluding code blocks.
   Use `--long` only if the person explicitly asks for more detail (120 words maximum). Never split a long reply across comments.

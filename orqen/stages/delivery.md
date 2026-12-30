@@ -9,4 +9,5 @@ For the lightweight and full lanes, orqen has archived the change and merged its
 3. In `client_message`, summarize the delivered work and exclusions in the configured language (`language` in the context).
    If the context has `split`, the request was divided and this is the only message the client gets: cover what each of `split.other_parts` with `delivered: true` did too (`changes_summary`, `acceptance_criteria`, or `issue_comments` when it was done in another project), and say plainly what was left out (the cancelled ones) or is still in progress. Before writing it, ask the person whether the parts were tried together and, for those of another project, whether they are already available to the client: a closed issue only says the code was merged. Ask too when a part has no summary. Do not mention worqs or parts to the client.
 4. In `validation_steps`, give the customer concrete validation steps derived from the scenarios or acceptance criteria.
-5. Leave repository files as they are.
+5. If the context has `delivery_order`, tell the person its `say` in the same message where you show them the text for the client and ask for their OK: the issue is finished first, and the client is written to after. `orqen complete` does both in that order; then report what it printed.
+6. Leave repository files as they are.

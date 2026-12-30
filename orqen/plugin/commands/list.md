@@ -8,7 +8,7 @@ Show the person what is waiting in the orqen flow. `$ARGUMENTS` selects `worqs` 
 
 ## Rules
 
-- **Talk to the person in their system language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English) and use it for every message. Keep keys, commands, state names, and paths as they are.
+- **Talk to the person in their system language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English) and use it for every message. Keep keys, commands and paths as they are, and name stages as the app does («Conformidad», not `ACCEPTANCE`; the table is in "Working with the person" of `orqen/AGENTS.md`).
 - Only run `orqen lang`, `orqen list …`, and `orqen status …`. Never run `orqen take`, `support`, `analyze`, `complete`, `block`, or `release`, and never edit files.
 - Report what orqen returns. Do not invent states, owners, or estimates.
 

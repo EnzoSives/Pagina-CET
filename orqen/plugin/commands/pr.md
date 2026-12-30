@@ -8,7 +8,7 @@ Prepare the integration PR for `$ARGUMENTS` from the repository root. `orqen pr`
 
 ## Rules
 
-- **Talk to the person in their system language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English; the stage context also has it as `language`) and use it for every message, question, and option. Keep commands, state names, and paths as they are. Files and texts posted on the tickets follow their own rules.
+- **Talk to the person in their system language.** Run `orqen lang` once at the start (`es` = Spanish, `en` = English; the stage context also has it as `language`) and use it for every message, question, and option. Keep commands and paths as they are, and name stages as the app does («Conformidad», not `ACCEPTANCE`; the table is in "Working with the person" of `orqen/AGENTS.md`). Files and texts posted on the tickets follow their own rules.
 - **Work with the person who invoked this command, and run every command yourself.** Never ask them to type an `orqen` command, a `/orqen:*` command, `/approve`, or a shell command. Before each decision that is theirs (see "Working with the person" in `orqen/AGENTS.md`), tell them what you are about to do and wait for their OK; steps that need no decision, just do and report. When in doubt, ask them (with `AskUserQuestion` when available: concrete options plus your recommendation); never assume what you can ask. After each step, report what you did and what you do next.
 - Let `orqen pr` commit, push, and open the PR. Read the tickets read-only. Leave branch changes, OpenSpec archiving, and workflow files to orqen (you do edit the entries in `.mind/Áreas/` in step 4).
 - Describe the actual diff. Identify deviations from the specification or plan, and report only test results you observed.
